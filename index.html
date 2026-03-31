@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" type="image/jpg" href="picture of dring/picture (1).jpg">
+<title>Bean & Brew | Online Coffee Shop</title>
+
+
+<style>
+
+:root{
+--coffee-dark:#2c1e1a;
+--coffee-light:#f5f1ed;
+--accent:#d4a373;
+}
+
+body{
+margin:0;
+font-family:'Segoe UI', serif;
+background:var(--coffee-light);
+color:var(--coffee-dark);
+}
+
+/* NAVIGATION */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 8%;
+background:white;
+position:sticky;
+top:0;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+
+.cart-btn{
+background:var(--accent);
+padding:8px 15px;
+border-radius:20px;
+cursor:pointer;
+color:white;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+height:60vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+background:
+url("picture/picture2.jpg");
+background-size:cover;
+background-position:center;
+}
+
+/* SHOP */
+
+.shop{
+padding:50px 8%;
+text-align:center;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.product-card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 6px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.product-card:hover{
+transform:translateY(-5px);
+}
+
+.product-image{
+height:200px;
+background-size:cover;
+background-position:center;
+border-radius:10px;
+}
+
+/* BUTTON */
+
+button{
+background:var(--coffee-dark);
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+transition:0.3s;
+}
+
+button:hover{
+background:var(--accent);
+}
+
+/* CART */
+
+.sidebar{
+position:fixed;
+right:-350px;
+top:0;
+width:300px;
+height:100%;
+background:white;
+box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+transition:0.4s;
+padding:25px;
+}
+
+.sidebar.active{
+right:0;
+}
+
+.close-btn{
+border:none;
+color: #d4a373;
+font-size:20px;
+cursor:pointer;
+}
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 8%;
+background:white;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+
+.logo{
+font-size:1.6rem;
+font-weight:bold;
+color:var(--coffee-dark);
+}
+
+/* MENU */
+
+.menu{
+display:flex;
+gap:30px;
+list-style:none;
+padding:0;
+margin:0;
+}
+
+.menu a{
+text-decoration:none;
+font-weight:600;
+color:var(--coffee-dark);
+position:relative;
+padding:5px;
+transition:0.3s;
+}
+
+/* HOVER EFFECT */
+
+.menu a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+left:0;
+bottom:-4px;
+background:var(--accent);
+transition:0.3s;
+}
+
+.menu a:hover::after{
+width:100%;
+}
+
+.menu a:hover{
+color:var(--accent);
+}
+/* CART */
+
+.cart{
+position:fixed;
+right:15px;
+bottom:15px;
+background:white;
+padding:15px;
+border-radius:10px;
+width:260px;
+box-shadow:0 5px 25px rgba(0,0,0,0.3);
+}
+
+.cart ul{
+list-style:none;
+max-height:150px;
+overflow:auto;
+}
+
+.cart li{
+display:flex;
+justify-content:space-between;
+margin:5px 0;
+font-size:14px;
+}
+
+.qty-btn{
+padding:2px 6px;
+background:#ddd;
+border:none;
+margin:0 3px;
+}
+
+.total{
+margin-top:10px;
+font-weight:bold;
+}
+
+.cart button{
+margin-top:10px;
+width:100%;
+padding:8px;
+background:#ff9800;
+border:none;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+<nav class="navbar">
+<div class="logo">☕ LITA SHOP</div>
+<ul class="menu">
+<li><a href="index.html">Coffee Shop</a></li>
+<li><a href="index1.html">Drink</a></li>
+<li><a href="index2.html">Food</a></li>
+</ul>
+
+<div class="cart-btn" onclick="toggleCart()">
+🛒 Cart (<span id="cart-count">0</span>)
+</div>
+
+</nav>
+</div>
+<header class="hero">
+<h1><span style="color:var(--accent)"></span></h1>
+<p></p>
+</header>
+
+<section class="shop">
+<h2>Our Selection</h2>
+<div class="product-grid">
+    <div class="product-card">
+        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400')"></div>
+        <h3>Midnight Espresso</h3>
+        <p>$18.00</p>
+        <button onclick="addToCart('Midnight Espresso', 18)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=400')"></div>
+        <h3>Caramel Cloud</h3>
+        <p>$16.00</p>
+        <button onclick="addToCart('Caramel Cloud', 16)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <div class="product-image" style="background-image: url('picture/OIP (1).webp')"></div>
+        <h3>Ice Latte</h3>
+        <p>$8.00</p>
+        <button onclick="addToCart('Caramel Cloud', 8)">Add to Cart</button>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image" style="background-image: url('picture/photo_4_2026-01-14_11-10-29.jpg')"></div>
+        <h3>Matcha</h3>
+        <p>$4.90</p>
+        <button onclick="addToCart('Matcha', 4.90)">Add to Cart</button>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image" style="background-image: url('picture/photo_3_2026-01-14_11-10-29.jpg')"></div>
+        <h3>Coffee</h3>
+        <p>$3.00</p>
+        <button onclick="addToCart('Coffee', 3)">Add to Cart</button>
+    </div>
+    
+    <div class="product-card">
+        <div class="product-image" style="background-image: url('picture/art-background-beverage-414720.jpg')"></div>
+        <h3>Hort Coffee</h3>
+        <p>$2.00</p>
+        <button onclick="addToCart('Hort Coffee', 2)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <div class="product-image" style="background-image: url('picture/img\ \(2\).jpg')"></div>
+        <h3>Hort Coffee</h3>
+        <p>$4.00</p>
+        <button onclick="addToCart('Hort Coffee', 4)">Add to Cart</button>
+    </div><div class="product-card">
+        <div class="product-image" style="background-image: url('picture/img\ \(2\).webp')"></div>
+        <h3>Hort Coffee</h3>
+        <p>$3.00</p>
+        <button onclick="addToCart('Hort Coffee', 3)">Add to Cart</button>
+    </div><div class="product-card">
+        <div class="product-image" style="background-image: url('picture/img\ \(3\).jpg')"></div>
+        <h3>Matcha</h3>
+        <p>$2.00</p>
+        <button onclick="addToCart('Matcha', 2)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <div class="product-image" style="background-image: url('picture/OIP.webp')"></div>
+        <h3>Hort Matcha</h3>
+        <p>$5.00</p>
+        <button onclick="addToCart('Hort Matcha', 5)">Add to Cart</button>
+    </div>
+</section>
+
+<div class="cart">
+<h3>🛒 Your Cart</h3>
+
+<ul id="cartList"></ul>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button onclick="checkout()">Buy Now</button>
+<button onclick="clearCart()">Clear item</button>
+
+</div>
+
+<script>
+
+let cart = {};
+
+function addToCart(name, price){
+
+if(cart[name]){
+cart[name].qty++;
+}else{
+cart[name] = {price:price, qty:1};
+}
+
+updateCart();
+updateCount();
+
+}
+
+function updateCart(){
+
+let list = document.getElementById("cartList");
+let total = 0;
+
+list.innerHTML="";
+
+for(let item in cart){
+
+let data = cart[item];
+let subtotal = data.price * data.qty;
+
+let li = document.createElement("li");
+
+li.innerHTML = `
+${item} ($${data.price})
+<div>
+<button onclick="changeQty('${item}',-1)">-</button>
+${data.qty}
+<button onclick="changeQty('${item}',1)">+</button>
+<button onclick="removeItem('${item}')">🗑</button>
+</div>
+`;
+
+list.appendChild(li);
+
+total += subtotal;
+
+}
+
+document.getElementById("total").textContent = total.toFixed(2);
+
+}
+
+function updateCount(){
+
+let count = 0;
+
+for(let item in cart){
+count += cart[item].qty;
+}
+
+document.getElementById("cart-count").textContent = count;
+
+}
+
+function changeQty(item, change){
+
+cart[item].qty += change;
+
+if(cart[item].qty <= 0){
+delete cart[item];
+}
+
+updateCart();
+updateCount();
+
+}
+
+function removeItem(item){
+
+delete cart[item];
+
+updateCart();
+updateCount();
+
+}
+
+function clearCart(){
+
+cart = {};
+
+updateCart();
+updateCount();
+
+}
+
+function checkout(){
+
+let total = document.getElementById("total").textContent;
+
+if(total == 0){
+alert("Cart is empty");
+}else{
+alert("Thank you! Your order total is $" + total);
+cart = {};
+updateCart();
+updateCount();
+}
+
+}
+
+</script>
+</body>
+</html>

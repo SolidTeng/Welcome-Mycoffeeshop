@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Shop Pro</title>
+
+<style>
+
+/* GLOBAL */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+background:#f5f5f5;
+color:#333;
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#1f3d2b;
+    color:white;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+color:rgb(255, 255, 255);
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+height:80vh;
+background:url("https://images.unsplash.com/photo-1509042239860-f550ce710b93") center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:10px;
+}
+
+.hero button{
+padding:12px 25px;
+border:none;
+background:#ff9800;
+color:white;
+font-size:18px;
+border-radius:6px;
+}
+
+/* MENU */
+
+section{
+padding:60px 10%;
+text-align:center;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card h3{
+margin:10px;
+}
+
+.price{
+color:#ff5722;
+font-weight:bold;
+}
+
+.card button{
+margin:10px;
+padding:10px;
+border:none;
+background:#4caf50;
+color:white;
+border-radius:5px;
+}
+
+/* CART */
+
+.cart{
+position:fixed;
+right:15px;
+bottom:15px;
+background:white;
+padding:15px;
+border-radius:10px;
+width:260px;
+box-shadow:0 5px 25px rgba(0,0,0,0.3);
+}
+
+.cart ul{
+list-style:none;
+max-height:150px;
+overflow:auto;
+}
+
+.cart li{
+display:flex;
+justify-content:space-between;
+margin:5px 0;
+font-size:14px;
+}
+
+.qty-btn{
+padding:2px 6px;
+background:#ddd;
+border:none;
+margin:0 3px;
+}
+
+.total{
+margin-top:10px;
+font-weight:bold;
+}
+
+.cart button{
+margin-top:10px;
+width:100%;
+padding:8px;
+background:#ff9800;
+border:none;
+color:white;
+}
+
+/* LOGIN */
+
+.login-box{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.login{
+background:white;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+}
+
+.login input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+/* DARK MODE */
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .card{
+background:#1e1e1e;
+}
+
+.dark header{
+background:black;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+header{
+flex-direction:column;
+}
+
+.hero h1{
+font-size:35px;
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+<h2>☕ LITA SHOP</h2>
+
+<div>
+    <nav>
+        <a href="index1.html">Dring</a>
+        <a href="index2.html">Food</a>
+        <a href="index.html">Coffee Shop</a>
+    </nav>
+</div>
+
+</header>
+
+
+<section class="hero">
+<h1>Premium Coffee Experience</h1>
+</section>
+<section id="menu">
+<h2>Coffee Menu</h2>
+
+<div class="menu">
+
+<div class="card">
+<img src="picture of dring/img (1).jpg">
+<h3>Espresso</h3>
+<p class="price">$2.50</p>
+<button onclick="addItem('Espresso',2.5)">Add</button>
+</div>
+
+<div class="card">
+<img src="picture of dring/img (1).webp">
+<h3>Cappuccino</h3>
+<p class="price">$3.00</p>
+<button onclick="addItem('Cappuccino',3)">Add</button>
+</div>
+
+<div class="card">
+<img src="picture of dring/img (2).jpg">
+<h3>Latte</h3>
+<p class="price">$3.50</p>
+<button onclick="addItem('Latte',3.5)">Add</button>
+</div>
+
+<div class="card">
+<img src="picture of dring/img (2).webp">
+<h3>Latte</h3>
+<p class="price">$3.50</p>
+<button onclick="addItem('Latte',3.5)">Add</button>
+</div>
+
+<div class="card">
+<img src="picture of dring/img (3).jpg">
+<h3>Latte</h3>
+<p class="price">$3.50</p>
+<button onclick="addItem('Latte',3.5)">Add</button>
+</div>
+
+<div class="card">
+<img src="picture of dring/img (4).jpg">
+<h3>Latte</h3>
+<p class="price">$3.50</p>
+<button onclick="addItem('Latte',3.5)">Add</button>
+</div>
+
+<div class="card">
+<img src="picture of dring/img (5).jpg">
+<h3>Latte</h3>
+<p class="price">$3.50</p>
+<button onclick="addItem('Latte',3.5)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+<h3>Latte</h3>
+<p class="price">$3.50</p>
+<button onclick="addItem('Latte',3.5)">Add</button>
+</div>
+
+</div>
+</section>
+
+
+<footer style="background:#1f3d2b;color:white;padding:15px;text-align:center;">
+Coffee Pro © 2026
+</footer>
+
+
+<div class="cart">
+<h3>🛒 Your Cart</h3>
+
+<ul id="cartList"></ul>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button onclick="checkout()">Buy Now</button>
+<button onclick="clearCart()">Clear item</button>
+
+</div>
+
+
+<script>
+
+let cart = {}
+
+function addItem(name, price){
+
+if(cart[name]){
+cart[name].qty++
+}
+else{
+cart[name] = {price:price, qty:1}
+}
+
+updateCart()
+
+}
+
+function updateCart(){
+
+let list = document.getElementById("cartList")
+let total = 0
+
+list.innerHTML=""
+
+for(let item in cart){
+
+let data = cart[item]
+
+let subtotal = data.price * data.qty
+
+let li = document.createElement("li")
+
+li.innerHTML = `
+${item} ($${data.price})
+<div>
+<button onclick="changeQty('${item}',-1)">-</button>
+${data.qty}
+<button onclick="changeQty('${item}',1)">+</button>
+<button onclick="removeItem('${item}')">🗑</button>
+</div>
+<br>
+Subtotal: $${subtotal.toFixed(2)}
+`
+
+list.appendChild(li)
+
+total += subtotal
+
+}
+
+document.getElementById("total").textContent = total.toFixed(2)
+
+}
+
+function changeQty(item, change){
+
+cart[item].qty += change
+
+if(cart[item].qty <= 0){
+delete cart[item]
+}
+
+updateCart()
+
+}
+
+function removeItem(item){
+
+delete cart[item]
+
+updateCart()
+
+}
+
+function clearCart(){
+
+cart = {}
+
+updateCart()
+
+}
+
+function checkout(){
+
+let total = document.getElementById("total").textContent
+
+if(total == 0){
+alert("Cart is empty")
+}
+else{
+alert("Thank you! Your order total is $" + total)
+cart = {}
+updateCart()
+}
+
+}
+
+
+</script>
+
+</body>
+</html>
